@@ -41,7 +41,7 @@ export default function Terminal() {
 
     return (
         <div
-            className="h-full bg-[#181818] flex flex-col font-mono text-[13px] overflow-hidden text-[#cccccc]"
+            className="h-full bg-[#181818] flex flex-col font-mono text-[13px] overflow-hidden text-[#f0f4f8]"
             onClick={() => activeTab === 'Terminal' && inputRef.current?.focus()}
         >
             {/* Tabs Header */}
@@ -67,7 +67,7 @@ export default function Terminal() {
                 <div className="flex-1" />
 
                 {/* Right controls */}
-                <div className="flex items-center gap-[2px] text-[#cccccc]">
+                <div className="flex items-center gap-[2px] text-[#f0f4f8]">
                     <div
                         className="flex items-center hover:bg-[#ffffff1a] rounded cursor-pointer px-1 py-0.5"
                         onClick={handleAddSession}
@@ -117,7 +117,7 @@ export default function Terminal() {
                             onClick={() => inputRef.current?.focus()}
                         >
                             {sessions.length === 0 ? (
-                                <div className="text-[#808080] italic px-2">No terminal sessions active. Click '+' to start a new session.</div>
+                                <div className="text-[#6c94ad] italic px-2">No terminal sessions active. Click '+' to start a new session.</div>
                             ) : (
                                 <div className="font-mono text-[13px] leading-relaxed">
                                     {history.map((line) => (
@@ -130,14 +130,14 @@ export default function Terminal() {
                                         <div className="mr-[18px] shrink-0">
                                             <div className="h-2 w-2 rounded-full border border-[#4d4d4d]" />
                                         </div>
-                                        <span className="text-[#cccccc] mr-1 whitespace-nowrap">PS C:\Users\11ara\github\{projectName?.toLowerCase().replace(/\s+/g, '-') || 'deexen-frontend'}&gt;</span>
+                                        <span className="text-[#f0f4f8] mr-1 whitespace-nowrap">PS C:\Users\11ara\github\{projectName?.toLowerCase().replace(/\s+/g, '-') || 'deexen-frontend'}&gt;</span>
                                         <input
                                             ref={inputRef}
                                             type="text"
                                             value={command}
                                             onChange={(e) => setCommand(e.target.value)}
                                             onKeyDown={handleKeyDown}
-                                            className="bg-transparent border-none outline-none text-[#cccccc] flex-1 min-w-[50px] font-mono text-[13px]"
+                                            className="bg-transparent border-none outline-none text-[#f0f4f8] flex-1 min-w-[50px] font-mono text-[13px]"
                                             autoFocus
                                             spellCheck={false}
                                         />
@@ -157,10 +157,10 @@ export default function Terminal() {
                                     )}
                                     onClick={() => setActiveSession(session.id)}
                                 >
-                                    <TerminalSquare className="h-[14px] w-[14px] text-[#cccccc]" />
+                                    <TerminalSquare className="h-[14px] w-[14px] text-[#f0f4f8]" />
                                     <span className={cn(
                                         "flex-1 truncate text-[12px] pt-[1px]",
-                                        activeSessionId === session.id ? "text-white" : "text-[#cccccc]"
+                                        activeSessionId === session.id ? "text-white" : "text-[#f0f4f8]"
                                     )}>
                                         {session.name}
                                     </span>

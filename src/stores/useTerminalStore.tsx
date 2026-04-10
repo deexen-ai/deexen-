@@ -74,7 +74,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => ({
         addHistory(
             <span>
                 <span className="text-orange-500">$</span>{' '}
-                <span className="text-[#cccccc]">{cmd}</span>
+                <span className="text-[#f0f4f8]">{cmd}</span>
             </span>
         );
 
@@ -86,12 +86,12 @@ export const useTerminalStore = create<TerminalState>((set, get) => ({
                 addHistory(<span className="text-blue-400 pl-2">Starting development server...</span>);
             }, 300);
             setTimeout(() => {
-                addHistory(<span className="text-[#808080] pl-2">&gt; {projectName?.toLowerCase() || 'project'}@0.1.0 dev</span>);
-                addHistory(<span className="text-[#808080] pl-2">&gt; vite</span>);
+                addHistory(<span className="text-[#6c94ad] pl-2">&gt; {projectName?.toLowerCase() || 'project'}@0.1.0 dev</span>);
+                addHistory(<span className="text-[#6c94ad] pl-2">&gt; vite</span>);
             }, 800);
             setTimeout(() => {
                 addHistory(
-                    <div className="flex flex-col text-[#808080] pl-2">
+                    <div className="flex flex-col text-[#6c94ad] pl-2">
                         <span className="text-emerald-400">  VITE v5.0.0  ready in 420 ms</span>
                         <span>  ➜  Local:   <span className="text-cyan-400 underline">http://localhost:5173/</span></span>
                         <span>  ➜  Network: use --host to expose</span>
@@ -101,7 +101,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => ({
             }, 1500);
         } else if (lowerCmd === 'ls') {
             addHistory(
-                <div className="flex gap-4 text-[#808080] pl-2">
+                <div className="flex gap-4 text-[#6c94ad] pl-2">
                     <span>src/</span>
                     <span>public/</span>
                     <span>package.json</span>
@@ -109,7 +109,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => ({
             );
         } else if (lowerCmd === 'help') {
             addHistory(
-                <div className="flex flex-col text-[#808080] pl-2">
+                <div className="flex flex-col text-[#6c94ad] pl-2">
                     <span>ls      - List files</span>
                     <span>clear   - Clear terminal</span>
                     <span>run     - Execute active project</span>

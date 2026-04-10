@@ -6,47 +6,7 @@ import CodeEditor from '@/components/editor/CodeEditor';
 import Terminal from '@/components/terminal/Terminal';
 import AIPanel from '@/components/ai-panel/AIPanel';
 
-// Activity Bar Component
-const ActivityBar = ({ activeView, setActiveView }: { activeView: string, setActiveView: (v: string) => void }) => {
-    const icons = [
-        { id: 'explorer', icon: FileCode, label: 'Explorer' },
-        { id: 'search', icon: Search, label: 'Search' },
-        { id: 'git', icon: GitBranch, label: 'Source Control' },
-        { id: 'ai', icon: Sparkles, label: 'AI Assistant' },
-    ];
 
-    return (
-        <div className="w-12 bg-[#0a0a0a] border-r border-neutral-800 flex flex-col items-center py-2 flex-shrink-0">
-            {icons.map(item => (
-                <button
-                    key={item.id}
-                    onClick={() => setActiveView(item.id)}
-                    title={item.label}
-                    className={cn(
-                        "w-10 h-10 flex items-center justify-center relative transition-colors",
-                        activeView === item.id
-                            ? "text-white"
-                            : "text-neutral-600 hover:text-neutral-400"
-                    )}
-                >
-                    {activeView === item.id && (
-                        <div className="absolute left-0 top-2 bottom-2 w-0.5 bg-orange-500" />
-                    )}
-                    <item.icon className="w-5 h-5" />
-                </button>
-            ))}
-
-            <div className="flex-1" />
-
-            <button
-                title="Settings"
-                className="w-10 h-10 flex items-center justify-center text-neutral-600 hover:text-neutral-400 transition-colors"
-            >
-                <Settings className="w-5 h-5" />
-            </button>
-        </div>
-    );
-};
 
 export default function WorkspacePage() {
     const [activeSidebarView, setActiveSidebarView] = useState('explorer');
@@ -95,119 +55,175 @@ export default function WorkspacePage() {
 
     return (
         <div className={cn(
-            "h-screen w-screen flex flex-col bg-[#0a0a0a] overflow-hidden text-white font-sans",
+            "h-screen w-screen flex flex-col bg-[var(--bg-canvas)] overflow-hidden text-white font-sans",
             isDragging && "cursor-grabbing select-none"
         )}>
-            {/* Title Bar */}
-            <div className="h-8 bg-[#0a0a0a] border-b border-neutral-800 flex items-center px-3 text-xs select-none">
-                <div className="flex items-center space-x-2">
-                    <img src="/deexenlogo.png" alt="Deexen" className="h-4" />
-                    <span className="text-neutral-400">Deexen</span>
+            {/* Luxury Title Bar */}
+            <div className="h-[52px] flex-shrink-0 bg-transparent flex items-center px-6 text-xs select-none backdrop-blur-sm">
+                <div className="flex items-center space-x-3 w-1/3">
+                    <img src="/deexenlogo.png" alt="Deexen" className="h-6 filter drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]" />
+                    <span className="text-white font-bold text-sm tracking-wide">Deexen Workspace</span>
                 </div>
                 <div className="flex-1 flex items-center justify-center">
-                    <span className="text-white">deexen-frontend</span>
-                    <span className="text-neutral-600 mx-2">—</span>
-                    <span className="text-neutral-500">src/App.tsx</span>
+                    <div className="flex items-center space-x-2 bg-[var(--bg-surface)] px-5 py-1.5 rounded-full border border-[var(--border-default)] shadow-[0_4px_12px_rgba(0,0,0,0.2)] glass-panel">
+                        <span className="text-[var(--text-secondary)] font-medium">deexen-frontend</span>
+                        <span className="text-[var(--border-default)]">/</span>
+                        <span className="text-white font-medium">src/App.tsx</span>
+                    </div>
+                </div>
+                <div className="w-1/3 flex justify-end space-x-4 pr-2">
+                    {/* Placeholder for top right actions */}
                 </div>
             </div>
 
-            {/* Main Layout */}
-            <div className="flex-1 flex overflow-hidden">
-                {/* Activity Bar */}
-                <ActivityBar activeView={activeSidebarView} setActiveView={setActiveSidebarView} />
-
-                {/* Left Sidebar */}
-                <div
-                    style={{ width: leftPanelWidth }}
-                    className="flex-shrink-0 flex flex-col bg-[#0f0f0f] border-r border-neutral-800 relative"
-                >
-                    {/* Sidebar Header */}
-                    <div className="h-9 flex items-center px-4 text-xs font-medium text-neutral-400 uppercase tracking-wider border-b border-neutral-800">
-                        {activeSidebarView === 'explorer' && 'Explorer'}
-                        {activeSidebarView === 'search' && 'Search'}
-                        {activeSidebarView === 'git' && 'Source Control'}
-                        {activeSidebarView === 'ai' && 'AI Assistant'}
+            {/* Main Layout Area - Floating Panels */}
+            <div className="flex-1 flex overflow-hidden p-3 pt-0 gap-3">
+                {/* Left Navigation (Activity Bar & Sidebar combined visually) */}
+                <div className="flex h-full gap-3">
+                    {/* Activity Bar - Floating */}
+                    <div className="w-14 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl flex flex-col items-center py-4 shadow-[0_8px_24px_rgba(0,0,0,0.3)] glass-panel overflow-hidden">
+                        {[
+                            { id: 'explorer', icon: FileCode, label: 'Explorer' },
+                            { id: 'search', icon: Search, label: 'Search' },
+                            { id: 'git', icon: GitBranch, label: 'Source Control' },
+                            { id: 'ai', icon: Sparkles, label: 'AI Assistant' },
+                        ].map(item => (
+                            <button
+                                key={item.id}
+                                onClick={() => setActiveSidebarView(item.id)}
+                                title={item.label}
+                                className={cn(
+                                    "w-10 h-10 mb-2 rounded-xl flex items-center justify-center relative transition-all duration-300 group",
+                                    activeSidebarView === item.id
+                                        ? "bg-[rgba(45,91,117,0.3)] text-white shadow-inner"
+                                        : "text-[var(--text-tertiary)] hover:bg-[var(--bg-surface-hover)] hover:text-white"
+                                )}
+                            >
+                                {activeSidebarView === item.id && (
+                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-[var(--color-primary)] shadow-[0_0_8px_var(--color-primary)]" />
+                                )}
+                                <item.icon className={cn("w-5 h-5 transition-transform duration-300", activeSidebarView === item.id ? "scale-110" : "group-hover:scale-110")} />
+                            </button>
+                        ))}
+                        
+                        <div className="flex-1" />
+                        
+                        <button title="Settings" className="w-10 h-10 rounded-xl flex items-center justify-center text-[var(--text-tertiary)] hover:bg-[var(--bg-surface-hover)] hover:text-white transition-all duration-300 group">
+                            <Settings className="w-5 h-5 group-hover:rotate-90 transition-transform duration-500" />
+                        </button>
                     </div>
 
-                    {/* Sidebar Content */}
-                    <div className="flex-1 overflow-auto">
-                        {activeSidebarView === 'explorer' && <FileExplorer />}
-                        {activeSidebarView === 'search' && (
-                            <div className="p-3">
-                                <input
-                                    className="w-full h-8 px-3 bg-[#141414] border border-neutral-800 rounded text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-orange-500"
-                                    placeholder="Search..."
-                                />
-                            </div>
-                        )}
-                        {activeSidebarView === 'git' && (
-                            <div className="p-4 text-sm text-neutral-500 flex flex-col items-center justify-center h-full">
-                                <GitBranch className="w-8 h-8 mb-2 opacity-30" />
-                                <span>No changes</span>
-                            </div>
-                        )}
-                        {activeSidebarView === 'ai' && (
-                            <div className="p-4 text-sm text-neutral-500 flex flex-col items-center justify-center h-full">
-                                <Sparkles className="w-8 h-8 mb-2 opacity-30" />
-                                <span>AI panel on right →</span>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Resize Handle */}
+                    {/* Left Sidebar - Floating */}
                     <div
-                        className="absolute top-0 bottom-0 right-0 w-1 cursor-col-resize hover:bg-orange-500/50 transition-colors"
-                        onMouseDown={startResize('left')}
-                    />
+                        style={{ width: leftPanelWidth }}
+                        className="flex-shrink-0 flex flex-col bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.3)] glass-panel relative overflow-hidden"
+                    >
+                        {/* Sidebar Header */}
+                        <div className="h-12 flex items-center px-5 text-sm font-bold text-[var(--text-primary)] border-b border-[var(--border-muted)] bg-gradient-to-r from-[rgba(255,255,255,0.02)] to-transparent">
+                            {activeSidebarView === 'explorer' && 'Explorer'}
+                            {activeSidebarView === 'search' && 'Search'}
+                            {activeSidebarView === 'git' && 'Source Control'}
+                            {activeSidebarView === 'ai' && 'AI Assistant'}
+                        </div>
+
+                        {/* Sidebar Content */}
+                        <div className="flex-1 overflow-auto p-2">
+                            {activeSidebarView === 'explorer' && <FileExplorer />}
+                            {activeSidebarView === 'search' && (
+                                <div className="p-3">
+                                    <div className="relative group">
+                                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] group-focus-within:text-[var(--color-primary)] transition-colors" />
+                                        <input
+                                            className="w-full h-10 pl-9 pr-3 bg-[rgba(0,0,0,0.2)] border border-[var(--border-default)] rounded-xl text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] transition-all shadow-inner"
+                                            placeholder="Search code..."
+                                        />
+                                    </div>
+                                </div>
+                            )}
+                            {activeSidebarView === 'git' && (
+                                <div className="p-4 text-sm text-[var(--text-tertiary)] flex flex-col items-center justify-center h-full">
+                                    <div className="w-16 h-16 rounded-full bg-[rgba(0,0,0,0.2)] border border-[var(--border-muted)] flex items-center justify-center mb-4">
+                                        <GitBranch className="w-8 h-8 opacity-50" />
+                                    </div>
+                                    <span className="font-medium">No pending changes</span>
+                                </div>
+                            )}
+                            {activeSidebarView === 'ai' && (
+                                <div className="p-4 text-sm text-[var(--text-tertiary)] flex flex-col items-center justify-center h-full">
+                                    <div className="w-16 h-16 rounded-full bg-[rgba(0,0,0,0.2)] border border-[var(--border-muted)] flex items-center justify-center mb-4 relative overflow-hidden">
+                                        <div className="absolute inset-0 bg-[var(--color-primary)] opacity-10 animate-pulse" />
+                                        <Sparkles className="w-8 h-8 opacity-70 text-[var(--color-primary)]" />
+                                    </div>
+                                    <span className="font-medium">AI panel active on right →</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Resize Handle */}
+                        <div
+                            className="absolute top-0 bottom-0 -right-1.5 w-3 cursor-col-resize z-10 flex justify-center items-center group"
+                            onMouseDown={startResize('left')}
+                        >
+                            <div className="h-10 w-1 rounded-full bg-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
+                    </div>
                 </div>
 
-                {/* Center Area */}
-                <div className="flex-1 flex flex-col min-w-0">
-                    {/* Editor */}
-                    <div className="flex-1 min-h-0 bg-[#0a0a0a]">
+                {/* Center Area (Editor & Terminal) */}
+                <div className="flex-1 flex flex-col min-w-0 gap-3">
+                    {/* Editor - Floating */}
+                    <div className="flex-1 min-h-0 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden glass-panel flex flex-col relative workspace-glow">
                         <CodeEditor />
                     </div>
 
-                    {/* Terminal Resize Handle */}
-                    <div
-                        className="h-1 bg-[#0f0f0f] cursor-row-resize hover:bg-orange-500/50 transition-colors"
-                        onMouseDown={startResize('terminal')}
-                    />
-
-                    {/* Terminal */}
-                    <div style={{ height: terminalHeight }} className="flex-shrink-0 bg-[#0a0a0a] border-t border-neutral-800">
+                    {/* Terminal - Floating */}
+                    <div style={{ height: terminalHeight }} className="flex-shrink-0 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.3)] glass-panel relative overflow-hidden flex flex-col">
+                        {/* Terminal Resize Handle */}
+                        <div
+                            className="absolute -top-1.5 h-3 left-0 right-0 cursor-row-resize z-20 flex justify-center items-center group"
+                            onMouseDown={startResize('terminal')}
+                        >
+                            <div className="w-10 h-1 rounded-full bg-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
                         <Terminal />
                     </div>
                 </div>
 
-                {/* Right Panel (AI) */}
+                {/* Right Panel (AI) - Floating */}
                 {showRightPanel && (
-                    <>
+                    <div style={{ width: rightPanelWidth }} className="flex-shrink-0 flex flex-col bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.3)] glass-panel relative overflow-hidden">
+                        {/* Resize Handle */}
                         <div
-                            className="w-1 bg-[#0f0f0f] cursor-col-resize hover:bg-orange-500/50 transition-colors flex-shrink-0"
+                            className="absolute -left-1.5 w-3 top-0 bottom-0 cursor-col-resize z-10 flex justify-center items-center group"
                             onMouseDown={startResize('right')}
-                        />
-                        <div style={{ width: rightPanelWidth }} className="flex-shrink-0 bg-[#0f0f0f] border-l border-neutral-800">
-                            <AIPanel />
+                        >
+                            <div className="h-10 w-1 rounded-full bg-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
-                    </>
+                        <AIPanel />
+                    </div>
                 )}
             </div>
 
-            {/* Status Bar */}
-            <div className="h-[22px] bg-[#0f0f0f] border-t border-neutral-800 flex items-center px-3 text-[11px] text-neutral-500 justify-between select-none">
-                <div className="flex items-center space-x-3">
-                    <span className="flex items-center">
-                        <GitBranch className="w-3 h-3 mr-1" />
+            {/* Floating Status Bar */}
+            <div className="h-8 mx-3 mb-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center px-4 text-[11px] font-bold text-[var(--text-secondary)] justify-between select-none shadow-[0_4px_12px_rgba(0,0,0,0.2)] glass-panel">
+                <div className="flex items-center space-x-6">
+                    <span className="flex items-center hover:text-white transition-colors cursor-pointer bg-[rgba(0,0,0,0.2)] px-2 py-0.5 rounded-md">
+                        <GitBranch className="w-3 h-3 mr-1.5 text-[var(--color-primary)]" />
                         main
                     </span>
-                    <span>0 errors</span>
+                    <span className="flex items-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                        0 errors, 0 warnings
+                    </span>
                 </div>
-                <div className="flex items-center space-x-3">
-                    <span>Ln 42, Col 18</span>
-                    <span>UTF-8</span>
-                    <span>TypeScript React</span>
-                    <span className="text-orange-500">● AI Active</span>
+                <div className="flex items-center space-x-6 text-[var(--text-tertiary)]">
+                    <span className="hover:text-white transition-colors cursor-pointer">Ln 42, Col 18</span>
+                    <span className="hover:text-white transition-colors cursor-pointer">UTF-8</span>
+                    <span className="hover:text-white transition-colors cursor-pointer">TypeScript React</span>
+                    <span className="flex items-center text-[var(--color-primary)] bg-[rgba(45,91,117,0.15)] px-2 py-0.5 rounded-md border border-[var(--color-primary)]">
+                        <Sparkles className="w-3 h-3 mr-1.5 animate-pulse" />
+                        AI Active
+                    </span>
                 </div>
             </div>
         </div>

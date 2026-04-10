@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Send, Plus, Mic, ChevronUp, Image, FileText, AtSign, ThumbsUp, ThumbsDown, Copy, Check } from 'lucide-react';
+import { Send, Plus, Mic, ChevronUp, Image, FileText, AtSign, ThumbsUp, ThumbsDown, Copy, Check, History } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAIStore } from '@/stores/useAIStore';
 import { MODE_CONFIG, AI_MODES } from '@/config/aiModes';
@@ -16,18 +16,32 @@ const AI_MODELS = [
 ];
 
 // Format response with code blocks
-function formatResponse(text: string) {
-    const parts = text.split(/(```[\s\S]*?```)/);
+function formatResponse(text: string, isTyping: boolean = false) {
+    let processedText = text;
+    const matchCount = (processedText.match(/```/g) || []).length;
+    const hasUnclosedCodeBlock = matchCount % 2 !== 0;
+    
+    if (hasUnclosedCodeBlock) {
+        processedText += '\n```';
+    }
+
+    const parts = processedText.split(/(```[\s\S]*?```)/);
 
     return parts.map((part, idx) => {
+        const isLastPart = idx === parts.length - 1;
         if (part.startsWith('```')) {
             const lines = part.replace(/```/g, '').trim().split('\n');
             // Remove language identifier if present (e.g., "javascript", "python")
             if (lines[0] && lines[0].match(/^[a-z]+$/i)) lines.shift();
             const code = lines.join('\n');
             return (
-                <pre key={idx} className="bg-[#0a0a0a] border border-[var(--border-default)] rounded p-3 my-2 overflow-x-auto">
-                    <code className="text-xs text-neutral-300 font-mono">{code}</code>
+                <pre key={idx} className="bg-[#123249] border border-[var(--border-default)] rounded p-3 my-2 overflow-x-auto relative">
+                    <code className="text-xs text-neutral-300 font-mono">
+                        {code}
+                        {isTyping && isLastPart && hasUnclosedCodeBlock && (
+                            <span className="inline-block w-1.5 h-3.5 ml-1 bg-orange-500 animate-pulse align-middle" />
+                        )}
+                    </code>
                 </pre>
             );
         } else {
@@ -38,9 +52,12 @@ function formatResponse(text: string) {
                 }
                 return segment;
             });
-            return part.trim() ? (
-                <p key={idx} className="text-sm text-[var(--text-secondary)] leading-relaxed mb-2">
+            return part.trim() || isTyping ? (
+                <p key={idx} className="text-sm text-[var(--text-secondary)] leading-relaxed mb-2 inline-block w-full">
                     {formatted}
+                    {isTyping && isLastPart && !hasUnclosedCodeBlock && (
+                        <span className="inline-block w-1.5 h-3.5 ml-1 bg-orange-500 animate-pulse align-middle" />
+                    )}
                 </p>
             ) : null;
         }
@@ -48,7 +65,7 @@ function formatResponse(text: string) {
 }
 
 export default function AIPanel() {
-    const { selectedMode, setMode, isLoading, setLoading, error, setError, response, setResponse, addToHistory } = useAIStore();
+    const { selectedMode, setMode, isLoading, setLoading, error, setError, response, setResponse, addToHistory, history } = useAIStore();
     const { activeFileId, files } = useFileStore();
 
     const [input, setInput] = useState('');
@@ -57,6 +74,11 @@ export default function AIPanel() {
     const [showModelDropdown, setShowModelDropdown] = useState(false);
     const [showAddMenu, setShowAddMenu] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [showHistory, setShowHistory] = useState(false);
+    const [displayedResponse, setDisplayedResponse] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+    const skipAnimationRef = useRef(false);
+    
     const bottomRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -64,8 +86,48 @@ export default function AIPanel() {
     const currentModel = AI_MODELS.find(m => m.id === activeModel) || AI_MODELS[0];
 
     useEffect(() => {
-        bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+        if (!response) {
+            setDisplayedResponse('');
+            setIsTyping(false);
+            return;
+        }
+
+        if (skipAnimationRef.current) {
+            setDisplayedResponse(response.response);
+            setIsTyping(false);
+            return;
+        }
+
+        setIsTyping(true);
+        let idx = 0;
+        const fullText = response.response;
+        // Calculate dynamic chunk size and interval to finish in a nice time frame (1-2s)
+        const totalDuration = 1500; // 1.5 seconds max
+        const intervalTime = 30; // 30ms per tick
+        const totalTicks = totalDuration / intervalTime;
+        const charsPerTick = Math.max(1, Math.floor(fullText.length / totalTicks));
+
+        const interval = setInterval(() => {
+            idx += charsPerTick;
+            if (idx >= fullText.length) {
+                setDisplayedResponse(fullText);
+                setIsTyping(false);
+                clearInterval(interval);
+            } else {
+                setDisplayedResponse(fullText.slice(0, idx));
+            }
+        }, intervalTime);
+
+        return () => clearInterval(interval);
     }, [response]);
+
+    useEffect(() => {
+        if (isTyping) {
+            bottomRef.current?.scrollIntoView({ behavior: 'auto' });
+        } else {
+            bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+        }
+    }, [displayedResponse, isTyping, response]);
 
     // Close dropdowns on click outside
     useEffect(() => {
@@ -117,6 +179,7 @@ export default function AIPanel() {
                 codeAnalyzed: code,
             };
 
+            skipAnimationRef.current = false;
             setResponse(responseData);
             addToHistory(responseData);
             setInput('');
@@ -148,8 +211,64 @@ export default function AIPanel() {
                     <img src="/deexenlogo.png" alt="Deexen AI" className="h-5 opacity-90 group-hover:scale-110 transition-transform duration-500 ease-out" />
                     <span className="text-[13px] font-medium text-[var(--text-primary)] tracking-wide">Deexen AI Assistant</span>
                 </div>
+                <button
+                    onClick={() => setShowHistory(!showHistory)}
+                    className={cn(
+                        "p-1.5 rounded transition-colors flex items-center space-x-1.5 text-xs font-medium",
+                        showHistory ? "bg-[rgba(255,255,255,0.1)] text-white" : "text-[var(--text-secondary)] hover:text-white"
+                    )}
+                >
+                    <History className="w-3.5 h-3.5" />
+                    <span>History</span>
+                </button>
             </div>
 
+            {showHistory ? (
+                <div className="flex-1 overflow-y-auto p-4 flex flex-col space-y-3">
+                    <div className="flex items-center justify-between mb-2">
+                        <h3 className="text-sm font-medium text-[var(--text-primary)] flex items-center space-x-2">
+                            <History className="w-4 h-4 text-orange-500" />
+                            <span>Past Chats</span>
+                        </h3>
+                    </div>
+                    {history.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center h-40 text-center">
+                            <p className="text-sm text-[var(--text-secondary)] mb-1">No history yet</p>
+                            <p className="text-xs text-neutral-500">Your past analyses will appear here</p>
+                        </div>
+                    ) : (
+                        history.map((item, idx) => {
+                            const itemConfig = MODE_CONFIG[item.mode] || MODE_CONFIG.debug;
+                            return (
+                                <div key={idx} 
+                                     className="bg-[rgba(0,0,0,0.2)] border border-[rgba(255,255,255,0.05)] rounded-xl p-3 cursor-pointer hover:border-[rgba(255,255,255,0.15)] transition-colors group"
+                                     onClick={() => {
+                                         skipAnimationRef.current = true;
+                                         setResponse(item);
+                                         setMode(item.mode);
+                                         setShowHistory(false);
+                                     }}>
+                                    <div className="flex items-center justify-between mb-2">
+                                        <span className="text-xs px-2 py-0.5 rounded font-medium flex items-center space-x-1" 
+                                              style={{ backgroundColor: `${itemConfig.color}20`, color: itemConfig.color }}>
+                                            <itemConfig.Icon className="w-3 h-3" />
+                                            <span>{itemConfig.label}</span>
+                                        </span>
+                                        <small className="text-[10px] text-[var(--text-secondary)] flex items-center space-x-2">
+                                            <span>{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                            <span>{new Date(item.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>
+                                        </small>
+                                    </div>
+                                    <div className="text-xs text-[var(--text-primary)] opacity-80 bg-[rgba(255,255,255,0.02)] p-2 rounded line-clamp-3 overflow-hidden">
+                                        {item.response}
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+                </div>
+            ) : (
+                <>
             {/* Mode Description (Dynamic) */}
             <div className="px-4 py-3 border-b border-[var(--border-default)] flex-shrink-0">
                 <div className="flex items-center space-x-3">
@@ -219,7 +338,7 @@ export default function AIPanel() {
 
                         {/* Response Content */}
                         <div className="prose prose-invert prose-sm max-w-none text-[var(--text-primary)]">
-                            {formatResponse(response.response)}
+                            {formatResponse(displayedResponse, isTyping)}
                         </div>
 
                         {/* Response Footer */}
@@ -409,6 +528,8 @@ export default function AIPanel() {
                     </div>
                 </div>
             </div>
+                </>
+            )}
         </div>
     );
 }

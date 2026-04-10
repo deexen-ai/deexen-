@@ -13,15 +13,19 @@ export default function LoginPage() {
     const [formError, setFormError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 
-    const { login, initialize, isAuthenticated } = useAuthStore();
+    const { login, initialize, isAuthenticated, user } = useAuthStore();
     const navigate = useNavigate();
 
     useEffect(() => {
         initialize();
         if (isAuthenticated) {
-            navigate('/dashboard');
+            if (user && !user.onboardingCompleted) {
+                navigate('/onboarding');
+            } else {
+                navigate('/dashboard');
+            }
         }
-    }, [initialize, isAuthenticated, navigate]);
+    }, [initialize, isAuthenticated, navigate, user]);
 
     const validateEmail = (val: string) => {
         if (!val) { setEmailError(''); return false; }
@@ -48,7 +52,15 @@ export default function LoginPage() {
         e.preventDefault();
         if (!validateEmail(email) || !validatePassword(password)) return;
         setIsLoading(true); setFormError('');
-        try { await login(email, password); navigate('/dashboard'); }
+        try { 
+            await login(email, password); 
+            const currentUser = useAuthStore.getState().user;
+            if (currentUser && !currentUser.onboardingCompleted) {
+                navigate('/onboarding');
+            } else {
+                navigate('/dashboard');
+            }
+        }
         catch { setFormError('Failed to login. Please check your credentials.'); }
         finally { setIsLoading(false); }
     };
@@ -59,11 +71,11 @@ export default function LoginPage() {
                 {/* Logo */}
                 <div className="flex flex-col items-center justify-center mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
                     <div className="relative group">
-                        <div className="absolute inset-0 bg-[#FF6A00] blur-2xl opacity-20 rounded-2xl scale-110"></div>
+                        <div className="absolute inset-0 bg-[#2D5B75] blur-2xl opacity-20 rounded-2xl scale-110"></div>
                         <img 
                             src="/deexenlogo.png" 
                             alt="Deexen AI" 
-                            className="w-16 h-16 relative z-10 object-contain rounded-2xl shadow-[0_0_20px_rgba(255,106,0,0.15)] group-hover:scale-105 transition-transform duration-300" 
+                            className="w-16 h-16 relative z-10 object-contain rounded-2xl shadow-[0_0_20px_rgba(45,91,117,0.15)] group-hover:scale-105 transition-transform duration-300" 
                         />
                     </div>
                 </div>
@@ -129,7 +141,7 @@ export default function LoginPage() {
 
                         <Button
                             type="submit"
-                            className="w-full h-11 bg-[#FF6A00] hover:bg-[#FF7A1A] text-white text-sm font-semibold rounded-lg transition-all duration-300 shadow-[0_4px_15px_rgba(255,106,0,0.2)] active:scale-[0.98]"
+                            className="w-full h-11 bg-[#2D5B75] hover:bg-[#447794] text-white text-sm font-semibold rounded-lg transition-all duration-300 shadow-[0_4px_15px_rgba(45,91,117,0.2)] active:scale-[0.98]"
                             isLoading={isLoading}
                             disabled={!!emailError || !!passwordError || !email || !password}
                         >

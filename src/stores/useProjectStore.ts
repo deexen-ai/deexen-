@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { type Project } from '@/data/projects';
 import { projectService } from '@/services/projectService';
 import { useToastStore } from '@/stores/useToastStore';
@@ -18,10 +19,12 @@ interface ProjectState {
     deleteProjectAPI: (id: string) => Promise<void>;
 }
 
-export const useProjectStore = create<ProjectState>()((set, get) => ({
-    projects: [],
-    isLoading: false,
-    error: null,
+export const useProjectStore = create<ProjectState>()(
+    persist(
+        (set, get) => ({
+            projects: [],
+            isLoading: false,
+            error: null,
 
     // Fetch projects from the real backend API
     fetchProjects: async () => {
@@ -117,4 +120,10 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
     })),
 
     setProjects: (projects) => set({ projects }),
-}));
+        }),
+        {
+            name: 'deexen-project-storage',
+            partialize: (state) => ({ projects: state.projects }),
+        }
+    )
+);
