@@ -40,7 +40,7 @@ export default function AIPanelPage() {
     }, [token]);
 
     return (
-        <div style={{ width: '100%', height: '100vh', background: '#0c0c0c' }}>
+        <div style={{ width: '100%', height: '100vh', background: 'var(--bg-canvas)' }}>
             <AIPanel />
         </div>
     );

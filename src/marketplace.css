@@ -13,7 +13,7 @@
 
 /* ── Header ── */
 .mkt-header {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 80%, #5b21b6 100%);
+    background: linear-gradient(135deg, #061222 0%, #123249 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     position: sticky;
     top: 0;
@@ -65,7 +65,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #a5b4fc;
+    color: var(--color-primary-hover);
 }
 
 .mkt-header__title {
@@ -83,7 +83,7 @@
 }
 
 .mkt-header__link {
-    color: #a5b4fc;
+    color: var(--text-link);
     text-decoration: none;
 }
 
@@ -110,8 +110,8 @@
 }
 
 .mkt-stat--installed {
-    background: rgba(139, 92, 246, 0.25);
-    color: #c4b5fd;
+    background: rgba(45, 91, 117, 0.25);
+    color: var(--color-primary-hover);
 }
 
 .mkt-main {
@@ -162,7 +162,7 @@
 
 .mkt-search-input:focus {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    box-shadow: 0 0 0 3px rgba(45, 91, 117, 0.15);
 }
 
 .mkt-search-input::placeholder {
@@ -201,7 +201,7 @@
 .mkt-cat-pill:hover {
     border-color: var(--color-accent);
     color: var(--color-accent);
-    background: rgba(124, 58, 237, 0.06);
+    background: rgba(45, 91, 117, 0.06);
 }
 
 .mkt-cat-pill--active {
@@ -270,11 +270,11 @@
 }
 
 .mkt-error {
-    background: rgba(220, 38, 38, 0.08);
-    border: 1px solid rgba(220, 38, 38, 0.25);
+    background: rgba(45, 91, 117, 0.08);
+    border: 1px solid rgba(45, 91, 117, 0.25);
     border-radius: 10px;
     padding: 14px 18px;
-    color: #ef4444;
+    color: var(--color-primary-hover);
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -336,7 +336,7 @@
 
 .ext-card:hover {
     border-color: var(--color-accent);
-    box-shadow: 0 4px 24px rgba(124, 58, 237, 0.12);
+    box-shadow: 0 4px 24px rgba(45, 91, 117, 0.12);
     transform: translateY(-2px);
 }
 
@@ -351,7 +351,7 @@
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(45, 91, 117, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -399,8 +399,8 @@
 }
 
 .ext-badge--trending {
-    background: rgba(234, 88, 12, 0.12);
-    color: #ea580c;
+    background: rgba(45, 91, 117, 0.12);
+    color: var(--color-primary-hover);
 }
 
 .ext-card__name {
@@ -460,7 +460,7 @@
 }
 
 .ext-card__star {
-    color: #f59e0b;
+    color: var(--color-primary-hover);
 }
 
 /* ── Buttons ── */
@@ -493,15 +493,15 @@
 }
 
 .ext-btn--installed {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
-    border: 1.5px solid rgba(16, 185, 129, 0.3);
+    background: rgba(45, 91, 117, 0.12);
+    color: var(--color-primary-hover);
+    border: 1.5px solid rgba(45, 91, 117, 0.3);
 }
 
 .ext-btn--installed:hover {
-    background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
-    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(45, 91, 117, 0.1);
+    color: var(--text-tertiary);
+    border-color: rgba(45, 91, 117, 0.3);
 }
 
 /* Spinner inside button */

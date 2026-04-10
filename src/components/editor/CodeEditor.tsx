@@ -187,14 +187,15 @@ export default function CodeEditor({ onSave }: CodeEditorProps) {
                                 base: 'vs-dark',
                                 inherit: true,
                                 rules: [
-                                    { background: '00000000' } // Ensure transparent rules
+                                    { token: '', foreground: 'e2e8f0' }
                                 ],
                                 colors: {
-                                    'editor.background': '#00000000', // Transparent
+                                    'editor.foreground': '#e2e8f0',
+                                    'editor.background': '#123249', // Solid color from --bg-surface
                                     'editor.lineHighlightBackground': '#ffffff05',
-                                    'editorGutter.background': '#00000000',
-                                    'editorLineNumber.foreground': '#444444',
-                                    'editorLineNumber.activeForeground': '#888888',
+                                    'editorGutter.background': '#123249',
+                                    'editorLineNumber.foreground': '#8ba8bc',
+                                    'editorLineNumber.activeForeground': '#f0f4f8',
                                     'editorCursor.foreground': '#f97316',
                                     'editor.selectionBackground': '#f9731630',
                                 }
@@ -202,12 +203,15 @@ export default function CodeEditor({ onSave }: CodeEditorProps) {
                             monaco.editor.defineTheme('deexen-light', {
                                 base: 'vs',
                                 inherit: true,
-                                rules: [],
+                                rules: [
+                                    { token: '', foreground: '0f172a' }
+                                ],
                                 colors: {
-                                    'editor.background': '#ffffff00',
-                                    'editor.lineHighlightBackground': '#00000005',
-                                    'editorGutter.background': '#ffffff00',
-                                    'editorLineNumber.foreground': '#cccccc',
+                                    'editor.foreground': '#0f172a',
+                                    'editor.background': '#f0f4f8', // Solid light color
+                                    'editor.lineHighlightBackground': '#06122205',
+                                    'editorGutter.background': '#f0f4f8',
+                                    'editorLineNumber.foreground': '#94a3b8',
                                     'editorCursor.foreground': '#f97316',
                                     'editor.selectionBackground': '#f9731630',
                                 }

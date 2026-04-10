@@ -210,18 +210,18 @@ export default function OnboardingPage() {
                             className={cn(
                                 "relative p-6 rounded-xl border-2 text-left transition-all duration-200 group hover:border-orange-500/50",
                                 theme === 'dark'
-                                    ? "border-orange-500 bg-[#0a0a0a] ring-2 ring-orange-500/20"
-                                    : "border-gray-800 bg-[#141414] hover:bg-[#0a0a0a]"
+                                    ? "border-orange-500 bg-[#123249] ring-2 ring-orange-500/20"
+                                    : "border-gray-800 bg-[#123249] hover:bg-[#123249]"
                             )}
                         >
                             <div className="flex flex-col items-center gap-4">
-                                <div className="w-full aspect-video bg-[#0a0a0a] border border-gray-800 rounded-lg shadow-sm p-3 flex flex-col gap-2 overflow-hidden">
+                                <div className="w-full aspect-video bg-[#123249] border border-gray-800 rounded-lg shadow-sm p-3 flex flex-col gap-2 overflow-hidden">
                                     <div className="flex gap-2">
-                                        <div className="w-1/4 h-full bg-[#141414] rounded" />
+                                        <div className="w-1/4 h-full bg-[#123249] rounded" />
                                         <div className="flex-1 flex flex-col gap-2">
-                                            <div className="h-2 w-1/3 bg-[#262626] rounded" />
-                                            <div className="h-2 w-1/2 bg-[#1f1f1f] rounded" />
-                                            <div className="flex-1 bg-[#141414] rounded mt-1" />
+                                            <div className="h-2 w-1/3 bg-[#1a425f] rounded" />
+                                            <div className="h-2 w-1/2 bg-[#1a425f] rounded" />
+                                            <div className="flex-1 bg-[#123249] rounded mt-1" />
                                         </div>
                                     </div>
                                 </div>

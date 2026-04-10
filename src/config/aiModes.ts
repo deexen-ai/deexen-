@@ -16,7 +16,7 @@ export const MODE_CONFIG: Record<string, ModeConfig> = {
         id: 'debug',
         label: 'Debug',
         Icon: Bug,
-        color: '#b91c1c', // deep red
+        color: '#447794', // Coastal Soft Accent
         buttonText: 'Find & Fix Errors',
         description: 'Identifies errors, explains why they occur, and provides fixes',
         placeholder: 'Paste your code to find bugs and get fixes',
@@ -25,7 +25,7 @@ export const MODE_CONFIG: Record<string, ModeConfig> = {
         id: 'enhance',
         label: 'Enhance',
         Icon: Sparkles,
-        color: '#7c3aed', // deep purple
+        color: '#2D5B75', // Coastal Accent
         buttonText: 'Improve Code',
         description: 'Refactoring, better structure, and performance optimization',
         placeholder: 'Paste code for quality improvements',
@@ -34,7 +34,7 @@ export const MODE_CONFIG: Record<string, ModeConfig> = {
         id: 'expand',
         label: 'Expand',
         Icon: Rocket,
-        color: '#1d4ed8', // deep blue
+        color: '#447794', // Coastal Soft Accent
         buttonText: 'Add Features',
         description: 'Add advanced features and transform into scalable solutions',
         placeholder: 'Paste code to expand with new features',
@@ -43,7 +43,7 @@ export const MODE_CONFIG: Record<string, ModeConfig> = {
         id: 'teaching',
         label: 'Strict Teaching',
         Icon: GraduationCap,
-        color: '#b45309', // deep amber
+        color: '#2D5B75', // Coastal Accent
         buttonText: 'Guide Me',
         description: 'Step-by-step learning with hints, not instant solutions',
         placeholder: 'Paste code to learn through guidance',
@@ -52,7 +52,7 @@ export const MODE_CONFIG: Record<string, ModeConfig> = {
         id: 'livefix',
         label: 'Live Fix',
         Icon: Zap,
-        color: '#047857', // deep green
+        color: '#447794', // Coastal Soft Accent
         buttonText: 'Monitor & Fix',
         description: 'Code freely while AI monitors and provides instant fixes',
         placeholder: 'Start coding - AI will suggest fixes in real-time',

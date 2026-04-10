@@ -82,7 +82,7 @@ export const useAuthStore = create<AuthState>()(
                         avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'U')}&background=ea580c&color=fff`,
                         joinDate: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
                         lastActive: 'Just now',
-                        onboardingCompleted: true,
+                        onboardingCompleted: false,
                     };
 
                     // Simulate network delay

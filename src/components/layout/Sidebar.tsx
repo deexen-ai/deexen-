@@ -43,7 +43,7 @@ export default function Sidebar() {
                     onClick={() => navigate('/dashboard')}
                 >
                     <div className="relative flex-shrink-0">
-                        <div className="absolute inset-0 bg-[#FF6A00] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-xl"></div>
+                        <div className="absolute inset-0 bg-[#2D5B75] blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-xl"></div>
                         <img
                             src="/deexenlogo.png"
                             alt="Deexen AI"

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Plus, Search, Terminal,
-    GitBranch, Activity, AlertCircle, Settings, Sparkles, Sun, Moon, Trash2
+    GitBranch, AlertCircle, Settings, Sparkles, Sun, Moon, Trash2
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAuthStore } from '@/stores/useAuthStore';
@@ -138,19 +138,12 @@ export default function DashboardPage() {
                     <div className="p-8 max-w-6xl mx-auto space-y-8">
 
                         {/* Metric Cards */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <MetricCard
                                 title="Total Projects"
                                 value={filteredProjects.length.toString()}
                                 icon={Terminal}
                                 trend="+2 this week"
-                            />
-                            <MetricCard
-                                title="System Status"
-                                value="Healthy"
-                                icon={Activity}
-                                valueColor="text-green-400"
-                                trend="99.9% uptime"
                             />
                             <MetricCard
                                 title="Active Alerts"
