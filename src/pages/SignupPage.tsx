@@ -19,19 +19,15 @@ export default function SignupPage() {
     const [formError, setFormError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 
-    const { register, initialize, isAuthenticated, user } = useAuthStore();
+    const { register, initialize, isAuthenticated } = useAuthStore();
     const navigate = useNavigate();
 
     useEffect(() => {
         initialize();
         if (isAuthenticated) {
-            if (user && !user.onboardingCompleted) {
-                navigate('/onboarding');
-            } else {
-                navigate('/dashboard');
-            }
+            navigate('/dashboard');
         }
-    }, [initialize, isAuthenticated, navigate, user]);
+    }, [initialize, isAuthenticated, navigate]);
 
     const validateName = (val: string) => {
         if (!val) { setNameError(''); return false; }
@@ -90,12 +86,7 @@ export default function SignupPage() {
 
         try {
             await register(name, email, password);
-            const currentUser = useAuthStore.getState().user;
-            if (currentUser && !currentUser.onboardingCompleted) {
-                navigate('/onboarding');
-            } else {
-                navigate('/dashboard');
-            }
+            navigate('/onboarding'); // Fix: Redirect to onboarding instead of dashboard
         } catch {
             setFormError('Failed to create account. Please try again.');
         } finally {
@@ -112,11 +103,11 @@ export default function SignupPage() {
                 {/* Logo */}
                 <div className="flex flex-col items-center justify-center mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
                     <div className="relative group">
-                        <div className="absolute inset-0 bg-[#2D5B75] blur-2xl opacity-20 rounded-2xl scale-110"></div>
+                        <div className="absolute inset-0 bg-[#FF6A00] blur-2xl opacity-20 rounded-2xl scale-110"></div>
                         <img 
                             src="/deexenlogo.png" 
                             alt="Deexen AI" 
-                            className="w-16 h-16 relative z-10 object-contain rounded-2xl shadow-[0_0_20px_rgba(45,91,117,0.15)] group-hover:scale-105 transition-transform duration-300" 
+                            className="w-16 h-16 relative z-10 object-contain rounded-2xl shadow-[0_0_20px_rgba(255,106,0,0.15)] group-hover:scale-105 transition-transform duration-300" 
                         />
                     </div>
                 </div>
@@ -232,7 +223,7 @@ export default function SignupPage() {
 
                         <Button
                             type="submit"
-                            className="w-full h-11 bg-[#2D5B75] hover:bg-[#447794] text-white text-sm font-semibold rounded-lg transition-all duration-300 shadow-[0_4px_15px_rgba(45,91,117,0.2)] active:scale-[0.98]"
+                            className="w-full h-11 bg-[#FF6A00] hover:bg-[#FF7A1A] text-white text-sm font-semibold rounded-lg transition-all duration-300 shadow-[0_4px_15px_rgba(255,106,0,0.2)] active:scale-[0.98]"
                             isLoading={isLoading}
                             disabled={!isFormValid}
                         >

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Send, Plus, Mic, ChevronUp, Image, FileText, AtSign, ThumbsUp, ThumbsDown, Copy, Check, History } from 'lucide-react';
+import { Send, Plus, Mic, ChevronUp, Image, FileText, AtSign, ThumbsUp, ThumbsDown, Copy, Check, History, MoreHorizontal, X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAIStore } from '@/stores/useAIStore';
 import { MODE_CONFIG, AI_MODES } from '@/config/aiModes';
@@ -64,8 +64,8 @@ function formatResponse(text: string, isTyping: boolean = false) {
     });
 }
 
-export default function AIPanel() {
-    const { selectedMode, setMode, isLoading, setLoading, error, setError, response, setResponse, addToHistory, history } = useAIStore();
+export default function AIPanel({ onClose }: { onClose?: () => void }) {
+    const { selectedMode, setMode, isLoading, setLoading, error, setError, response, setResponse, addToHistory, history, clearResponse } = useAIStore();
     const { activeFileId, files } = useFileStore();
 
     const [input, setInput] = useState('');
@@ -206,21 +206,53 @@ export default function AIPanel() {
     return (
         <div className="h-full flex flex-col bg-transparent backdrop-blur-3xl relative z-10">
             {/* Header */}
-            <div className="h-12 flex items-center justify-between px-5 border-b border-[rgba(255,255,255,0.04)] flex-shrink-0">
-                <div className="flex items-center space-x-3 group cursor-pointer">
-                    <img src="/deexenlogo.png" alt="Deexen AI" className="h-5 opacity-90 group-hover:scale-110 transition-transform duration-500 ease-out" />
-                    <span className="text-[13px] font-medium text-[var(--text-primary)] tracking-wide">Deexen AI Assistant</span>
+            <div className="h-11 flex items-center justify-between px-4 border-b border-[rgba(255,255,255,0.04)] flex-shrink-0 bg-white/[0.01]">
+                <div className="flex items-center space-x-2.5 flex-1 min-w-0 mr-4">
+                    <img src="/deexenlogo.png" alt="Deexen AI" className="h-4 opacity-50 transition-opacity" />
+                    <span className="text-[12px] font-medium text-[#7d8590] truncate tracking-tight">
+                        {response ? "Managing Global Color Palette" : "Deexen AI Assistant"}
+                    </span>
                 </div>
-                <button
-                    onClick={() => setShowHistory(!showHistory)}
-                    className={cn(
-                        "p-1.5 rounded transition-colors flex items-center space-x-1.5 text-xs font-medium",
-                        showHistory ? "bg-[rgba(255,255,255,0.1)] text-white" : "text-[var(--text-secondary)] hover:text-white"
-                    )}
-                >
-                    <History className="w-3.5 h-3.5" />
-                    <span>History</span>
-                </button>
+                
+                <div className="flex items-center space-x-0.5">
+                    <button
+                        onClick={() => {
+                            clearResponse();
+                            setInput('');
+                            setShowHistory(false);
+                        }}
+                        title="New Chat"
+                        className="p-1.5 rounded-md text-[#7d8590] hover:text-[#e6edf3] hover:bg-white/5 transition-colors"
+                    >
+                        <Plus className="w-4 h-4" />
+                    </button>
+                    
+                    <button
+                        onClick={() => setShowHistory(!showHistory)}
+                        title="History"
+                        className={cn(
+                            "p-1.5 rounded-md transition-colors",
+                            showHistory 
+                                ? "bg-white/10 text-[#e6edf3]" 
+                                : "text-[#7d8590] hover:text-[#e6edf3] hover:bg-white/5"
+                        )}
+                    >
+                        <History className="w-4 h-4" />
+                    </button>
+
+                    <button
+                        className="p-1.5 rounded-md text-[#7d8590] hover:text-[#e6edf3] hover:bg-white/5 transition-colors"
+                    >
+                        <MoreHorizontal className="w-4 h-4" />
+                    </button>
+
+                    <button
+                        onClick={onClose}
+                        className="p-1.5 rounded-md text-[#7d8590] hover:text-[#e6edf3] hover:bg-white/5 transition-colors"
+                    >
+                        <X className="w-4 h-4" />
+                    </button>
+                </div>
             </div>
 
             {showHistory ? (
