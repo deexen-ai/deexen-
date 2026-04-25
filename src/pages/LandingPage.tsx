@@ -22,7 +22,7 @@ export default function LandingPage() {
     return (
         <div
             ref={mainRef}
-            className="min-h-screen bg-[#061222] text-[#f0f4f8] font-sans selection:bg-[#2D5B75]/30 selection:text-white relative overflow-x-hidden"
+            className="min-h-screen bg-[#000000] text-[#ededed] font-sans selection:bg-[#FF6A00]/30 selection:text-white relative overflow-x-hidden"
             style={{
                 '--mouse-x': '50%',
                 '--mouse-y': '50%'
@@ -32,7 +32,7 @@ export default function LandingPage() {
             {/* Immersive Background Elements */}
             <div className="fixed inset-0 z-0 pointer-events-none">
                 {/* Charcoal to black gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#123249] via-[#061222] to-[#061222]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#050505] to-[#000000]"></div>
 
                 {/* Interactive cursor spotlight */}
                 <div
@@ -46,21 +46,21 @@ export default function LandingPage() {
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_30%,#000_60%,transparent_100%)]"></div>
 
                 {/* Central soft glow */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[100vw] h-[600px] bg-[#2D5B75] opacity-[0.03] blur-[120px] rounded-full pointer-events-none"></div>
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[100vw] h-[600px] bg-[#FF6A00] opacity-[0.03] blur-[120px] rounded-full pointer-events-none"></div>
 
                 {/* Grain effect for texture */}
                 <div className="absolute inset-0 opacity-[0.15] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
             </div>
 
             {/* Premium Navigation Header */}
-            <nav className="fixed top-0 left-0 right-0 z-[100] border-b border-white/[0.06] bg-[#061222]/60 backdrop-blur-2xl transition-all duration-500">
+            <nav className="fixed top-0 left-0 right-0 z-[100] border-b border-white/[0.06] bg-[#000000]/60 backdrop-blur-2xl transition-all duration-500">
                 <div className="max-w-[1200px] mx-auto h-[76px] flex items-center justify-between px-8">
                     <div 
                         className="flex items-center gap-2.5 cursor-pointer group" 
                         onClick={() => navigate('/')}
                     >
                         <div className="relative">
-                            <div className="absolute inset-0 bg-[#2D5B75] blur-[16px] opacity-0 group-hover:opacity-30 transition-opacity duration-500 rounded-xl"></div>
+                            <div className="absolute inset-0 bg-[#FF6A00] blur-[16px] opacity-0 group-hover:opacity-30 transition-opacity duration-500 rounded-xl"></div>
                             <img 
                                 src="/deexenlogo.png" 
                                 alt="Deexen AI" 
@@ -74,14 +74,14 @@ export default function LandingPage() {
 
                     <div className="flex items-center space-x-8">
                         <button 
-                            className="text-[14px] font-medium text-[#9cbacf] hover:text-white transition-all duration-300 relative group"
+                            className="text-[14px] font-medium text-[#a1a1a1] hover:text-white transition-all duration-300 relative group"
                             onClick={() => navigate('/login')}
                         >
                             Log in
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#2D5B75]/50 group-hover:w-full transition-all duration-300"></span>
+                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#FF6A00]/50 group-hover:w-full transition-all duration-300"></span>
                         </button>
                         <button 
-                            className="text-[14px] font-semibold bg-white text-black px-6 py-2.5 rounded-full hover:bg-[#2D5B75] hover:text-white transition-all duration-500 shadow-[0_0_25px_rgba(255,255,255,0.1)] active:scale-95"
+                            className="text-[14px] font-semibold bg-white text-black px-6 py-2.5 rounded-full hover:bg-[#FF6A00] hover:text-white transition-all duration-500 shadow-[0_0_25px_rgba(255,255,255,0.1)] active:scale-95"
                             onClick={() => navigate('/signup')}
                         >
                             Sign up
@@ -95,10 +95,10 @@ export default function LandingPage() {
 
                 {/* Hero Section */}
                 <div className="flex flex-col items-center text-center mx-auto mb-32 relative">
-                    <div className="inline-flex items-center space-x-2.5 bg-white/[0.02] backdrop-blur-md border border-white/[0.06] rounded-full px-4 py-2 text-xs font-medium mb-10 hover:border-[#2D5B75]/30 hover:bg-[#2D5B75]/5 hover:shadow-[0_0_24px_rgba(45,91,117,0.15)] transition-all duration-500 cursor-pointer animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out group">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#2D5B75] shadow-[0_0_10px_rgba(45,91,117,1)] animate-[pulse_2s_ease-in-out_infinite]"></span>
-                        <span className="text-[#9cbacf] tracking-wide">Deexen 2.0 is now in beta</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#555] group-hover:text-[#2D5B75] transition-colors" />
+                    <div className="inline-flex items-center space-x-2.5 bg-white/[0.02] backdrop-blur-md border border-white/[0.06] rounded-full px-4 py-2 text-xs font-medium mb-10 hover:border-[#FF6A00]/30 hover:bg-[#FF6A00]/5 hover:shadow-[0_0_24px_rgba(255,106,0,0.15)] transition-all duration-500 cursor-pointer animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out group">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A00] shadow-[0_0_10px_rgba(255,106,0,1)] animate-[pulse_2s_ease-in-out_infinite]"></span>
+                        <span className="text-[#a1a1a1] tracking-wide">Deexen 2.0 is now in beta</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#555] group-hover:text-[#FF6A00] transition-colors" />
                     </div>
 
                     <h1 className="font-sans text-[48px] sm:text-[64px] md:text-[88px] font-bold leading-[1.05] tracking-[-0.04em] mb-8 animate-in fade-in slide-in-from-bottom-12 duration-[1.2s] delay-150 ease-out">
@@ -106,16 +106,16 @@ export default function LandingPage() {
                         <span className="text-white/40 font-normal italic tracking-[-0.02em] block mt-2">for builders to show & tell.</span>
                     </h1>
 
-                    <p className="text-[18px] md:text-[20px] text-[#9cbacf] font-normal max-w-[620px] mx-auto mb-12 animate-in fade-in slide-in-from-bottom-12 duration-[1.2s] delay-300 leading-[1.6]">
+                    <p className="text-[18px] md:text-[20px] text-[#888888] font-normal max-w-[620px] mx-auto mb-12 animate-in fade-in slide-in-from-bottom-12 duration-[1.2s] delay-300 leading-[1.6]">
                         A modern development environment that combines professional coding tools with social proof. Showcase your skills, track your progress, and build your legacy.
                     </p>
 
                     <div className="flex items-center justify-center space-x-5 animate-in fade-in slide-in-from-bottom-12 duration-[1.2s] delay-500">
-                        <button className="relative group h-[52px] px-8 text-[15px] font-medium bg-[#2D5B75] text-white rounded-full transition-all duration-300 hover:-translate-y-0.5" onClick={() => navigate('/signup')}>
-                            <div className="absolute inset-0 rounded-full bg-[#2D5B75] blur-[15px] opacity-40 group-hover:opacity-80 group-hover:blur-[25px] transition-all duration-300 animate-[pulse_3s_ease-in-out_infinite]"></div>
+                        <button className="relative group h-[52px] px-8 text-[15px] font-medium bg-[#FF6A00] text-white rounded-full transition-all duration-300 hover:-translate-y-0.5" onClick={() => navigate('/signup')}>
+                            <div className="absolute inset-0 rounded-full bg-[#FF6A00] blur-[15px] opacity-40 group-hover:opacity-80 group-hover:blur-[25px] transition-all duration-300 animate-[pulse_3s_ease-in-out_infinite]"></div>
                             <span className="relative z-10 flex items-center gap-2">Get Started <ArrowRight className="w-4 h-4 ml-1 opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all" /></span>
                         </button>
-                        <button className="h-[52px] px-8 text-[15px] font-medium bg-transparent border border-white/[0.1] text-[#f0f4f8] rounded-full hover:bg-white/[0.04] transition-all duration-300 hover:border-white/[0.2] hover:-translate-y-0.5" onClick={() => navigate('/login')}>
+                        <button className="h-[52px] px-8 text-[15px] font-medium bg-transparent border border-white/[0.1] text-[#ececec] rounded-full hover:bg-white/[0.04] transition-all duration-300 hover:border-white/[0.2] hover:-translate-y-0.5" onClick={() => navigate('/login')}>
                             Sign In
                         </button>
                     </div>
@@ -126,10 +126,10 @@ export default function LandingPage() {
 
                     {/* Feature 1: Identity */}
                     <div className="grid md:grid-cols-2 gap-16 items-center">
-                        <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#123249] aspect-video flex items-center justify-center group">
+                        <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#111] aspect-video flex items-center justify-center group">
                             <div className="absolute inset-0 bg-gradient-to-tr from-neutral-100 to-transparent dark:from-neutral-900 opactiy-50"></div>
                             {/* Mock Profile Card */}
-                            <div className="w-3/4 h-3/4 bg-white dark:bg-[#123249] rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 p-6 transform group-hover:scale-[1.02] transition-transform duration-500 flex flex-col items-center justify-center">
+                            <div className="w-3/4 h-3/4 bg-white dark:bg-[#0a0a0a] rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 p-6 transform group-hover:scale-[1.02] transition-transform duration-500 flex flex-col items-center justify-center">
                                 <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-orange-400 to-orange-600 mb-4 animate-pulse"></div>
                                 <div className="h-4 w-32 bg-neutral-200 dark:bg-neutral-800 rounded mb-2"></div>
                                 <div className="h-3 w-48 bg-neutral-100 dark:bg-neutral-900 rounded"></div>
@@ -176,7 +176,7 @@ export default function LandingPage() {
                                 ))}
                             </ul>
                         </div>
-                        <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#123249] aspect-video flex items-center justify-center group">
+                        <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#111] aspect-video flex items-center justify-center group">
                             <div className="absolute inset-0 bg-gradient-to-tl from-neutral-100 to-transparent dark:from-neutral-900 opactiy-50"></div>
                             {/* Mock Editor UI */}
                             <div className="w-full h-full bg-[#1e1e1e] p-4 font-mono text-xs text-center flex flex-col opacity-90 group-hover:opacity-100 transition-opacity">
@@ -199,12 +199,12 @@ export default function LandingPage() {
 
                     {/* Feature 3: Workspaces */}
                     <div className="grid md:grid-cols-2 gap-16 items-center">
-                        <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#123249] aspect-video flex items-center justify-center group">
+                        <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#111] aspect-video flex items-center justify-center group">
                             <div className="absolute inset-0 bg-gradient-to-tr from-neutral-100 to-transparent dark:from-neutral-900 opactiy-50"></div>
                             {/* Mock Workspace Cards */}
                             <div className="grid grid-cols-2 gap-4 p-8 w-full">
                                 {[1, 2, 3, 4].map(i => (
-                                    <div key={i} className="bg-white dark:bg-[#123249] rounded border border-neutral-200 dark:border-neutral-800 p-3 shadow-sm transform hover:-translate-y-1 transition-transform">
+                                    <div key={i} className="bg-white dark:bg-[#0a0a0a] rounded border border-neutral-200 dark:border-neutral-800 p-3 shadow-sm transform hover:-translate-y-1 transition-transform">
                                         <div className="w-8 h-8 bg-neutral-100 dark:bg-neutral-800 rounded mb-2"></div>
                                         <div className="h-2 w-16 bg-neutral-200 dark:bg-neutral-800 rounded"></div>
                                     </div>
@@ -241,7 +241,7 @@ export default function LandingPage() {
                                 Anyone can claim they know React. We verify it. Our IDE analyzes your actual coding patterns and project complexity to award skill badges.
                             </p>
                         </div>
-                        <div className="bg-neutral-50 dark:bg-[#123249] border border-neutral-200 dark:border-neutral-800 rounded-xl p-6">
+                        <div className="bg-neutral-50 dark:bg-[#111] border border-neutral-200 dark:border-neutral-800 rounded-xl p-6">
                             <h4 className="font-medium mb-4 text-sm text-neutral-500 uppercase tracking-wider">Your Stack</h4>
                             <div className="space-y-4">
                                 {[
@@ -253,7 +253,7 @@ export default function LandingPage() {
                                 ].map((skill) => (
                                     <div key={skill.name} className="flex items-center justify-between p-2 rounded-lg hover:bg-white/[0.02] transition-colors group">
                                         <div className="flex items-center space-x-4">
-                                            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#123249] border border-white/5 shadow-inner overflow-hidden">
+                                            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#111] border border-white/5 shadow-inner overflow-hidden">
                                                 <img
                                                     src={`https://skillicons.dev/icons?i=${skill.icon}`}
                                                     alt={skill.name}
@@ -281,7 +281,7 @@ export default function LandingPage() {
                     </p>
                     <div className="flex items-center justify-center -space-x-2">
                         {[1, 2, 3, 4, 5, 6].map((i) => (
-                            <div key={i} className="w-10 h-10 rounded-full border-2 border-white dark:border-[#123249] bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+                            <div key={i} className="w-10 h-10 rounded-full border-2 border-white dark:border-[#0a0a0a] bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
                                 <img
                                     src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${i + 40}.jpg`}
                                     alt={`User ${i}`}
@@ -322,7 +322,7 @@ export default function LandingPage() {
             </main>
 
             {/* Footer */}
-            <footer className="bg-neutral-50 dark:bg-[#061222] border-t border-neutral-200 dark:border-neutral-800 py-12 px-6">
+            <footer className="bg-neutral-50 dark:bg-[#050505] border-t border-neutral-200 dark:border-neutral-800 py-12 px-6">
                 <div className="max-w-2xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-neutral-500">
                     <div className="flex items-center space-x-2 mb-4 md:mb-0">
                         <span className="font-display font-medium text-lg text-neutral-900 dark:text-neutral-200">Deexen</span>

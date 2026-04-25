@@ -5,6 +5,7 @@ import FileExplorer from '@/components/file-explorer/FileExplorer';
 import CodeEditor from '@/components/editor/CodeEditor';
 import Terminal from '@/components/terminal/Terminal';
 import AIPanel from '@/components/ai-panel/AIPanel';
+import { useFileStore, getFileBreadcrumbs } from '@/stores/useFileStore';
 
 
 
@@ -15,6 +16,9 @@ export default function WorkspacePage() {
     const [terminalHeight, setTerminalHeight] = useState(200);
     const [isDragging, setIsDragging] = useState<'left' | 'right' | 'terminal' | null>(null);
     const [showRightPanel, setShowRightPanel] = useState(true);
+
+    const { files, activeFileId, projectName } = useFileStore();
+    const activeFilePath = activeFileId ? getFileBreadcrumbs(files, activeFileId) : null;
 
     useEffect(() => {
         if (activeSidebarView === 'ai') {
@@ -66,9 +70,13 @@ export default function WorkspacePage() {
                 </div>
                 <div className="flex-1 flex items-center justify-center">
                     <div className="flex items-center space-x-2 bg-[var(--bg-surface)] px-5 py-1.5 rounded-full border border-[var(--border-default)] shadow-[0_4px_12px_rgba(0,0,0,0.2)] glass-panel">
-                        <span className="text-[var(--text-secondary)] font-medium">deexen-frontend</span>
-                        <span className="text-[var(--border-default)]">/</span>
-                        <span className="text-white font-medium">src/App.tsx</span>
+                        <span className="text-[var(--text-secondary)] font-medium">{projectName}</span>
+                        {activeFilePath && (
+                            <>
+                                <span className="text-[var(--border-default)]">/</span>
+                                <span className="text-white font-medium">{activeFilePath}</span>
+                            </>
+                        )}
                     </div>
                 </div>
                 <div className="w-1/3 flex justify-end space-x-4 pr-2">
@@ -199,7 +207,10 @@ export default function WorkspacePage() {
                         >
                             <div className="h-10 w-1 rounded-full bg-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
-                        <AIPanel />
+                        <AIPanel onClose={() => {
+                            setShowRightPanel(false);
+                            setActiveSidebarView('explorer');
+                        }} />
                     </div>
                 )}
             </div>

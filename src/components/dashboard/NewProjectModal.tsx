@@ -3,6 +3,7 @@ import { X, Box, LayoutTemplate, Github } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useProjectStore } from '@/stores/useProjectStore';
 import { useToastStore } from '@/stores/useToastStore';
+import { useFileStore } from '@/stores/useFileStore';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 
@@ -52,6 +53,31 @@ export default function NewProjectModal({ isOpen, onClose }: NewProjectModalProp
                 architecture: 'Empty Project',
                 fileStructure: '/src'
             });
+
+            // Reset the file store with a single default main.txt for the new project
+            const defaultFileId = 'main.txt';
+            useFileStore.setState({
+                projectName: name,
+                files: [
+                    {
+                        id: 'root',
+                        name: 'root',
+                        type: 'folder',
+                        isOpen: true,
+                        children: [
+                            {
+                                id: defaultFileId,
+                                name: 'main.txt',
+                                type: 'file',
+                                content: description ? `# ${name}\n\n${description}\n` : '',
+                            }
+                        ]
+                    }
+                ],
+                openFiles: [defaultFileId],
+                activeFileId: defaultFileId,
+            });
+
             setIsCreating(false);
             addToast(`Project "${name}" created successfully!`, 'success');
             onClose();
